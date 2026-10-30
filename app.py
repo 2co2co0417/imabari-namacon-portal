@@ -393,7 +393,31 @@ def contact():
 
         if extra_count >= 4:
             sales_score += 2
+            
+        # セキュリティ関連の営業メール対策
+        security_sales_keywords = [
+            "脆弱性",
+            "乗っ取り",
+            "ホームページ安全チェック",
+            "簡易診断",
+            "精密診断",
+            "診断は有料",
+            "保守管理",
+            "保守運用",
+            "損害賠償",
+            "信用失墜",
+            "ご相談窓口",
+            "別途お見積り",
+        ]
 
+        security_count = sum(
+            1 for keyword in security_sales_keywords
+            if keyword.lower() in message_lower
+        )
+
+        # 複数の特徴が一致した場合のみ加点
+        if security_count >= 3:
+            sales_score += 3
         # 一定以上なら営業・宣伝としてブロック
         if sales_score >= 4:
             print("CONTACT BLOCKED: suspected sales message")
