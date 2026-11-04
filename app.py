@@ -368,7 +368,7 @@ def contact():
 
         # URLが入っている営業文はさらに加点
         if "http://" in message_lower or "https://" in message_lower:
-            sales_score += 2
+            sales_score += 1
 
         # 長文営業メールはさらに加点
         if len(message) >= 400:
@@ -419,7 +419,7 @@ def contact():
         if security_count >= 3:
             sales_score += 3
         # 一定以上なら営業・宣伝としてブロック
-        if sales_score >= 4:
+        if sales_score >= 2:
             print("CONTACT BLOCKED: suspected sales message")
             print("sales_score =", sales_score)
             print("company =", company)
