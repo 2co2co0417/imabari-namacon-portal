@@ -274,6 +274,7 @@ def sitemap():
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
+    return redirect(url_for("index"))
     if request.method == "POST":
         company = request.form.get("company", "").strip()
         name = request.form.get("name", "").strip()
