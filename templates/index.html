@@ -37,18 +37,76 @@
           </div>
         </section>
 
-        <!-- お問い合わせ -->
+        <!-- 取引先様専用サービス -->
         <section class="public-section">
-          <h2 class="public-section-title">お問い合わせ</h2>
+          <h2 class="public-section-title">取引先様専用サービス</h2>
+
           <div class="muted">
-            ご注文以外はこちらからご連絡ください。
+            ログインすることで、以下の便利なサービスをご利用いただけます。
           </div>
 
-          <div class="public-btn-wrap">
-            <a class="btn-sub public-top-btn" href="{{ url_for('contact') }}">
-              お問い合わせフォーム
-            </a>
-          </div>         
+          <div style="display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:10px;
+              margin-top:14px;">
+
+            <div style="background:#f0f7f6;
+                border:1px solid #d5e5e2;
+                border-radius:10px;
+                padding:16px 6px;
+                text-align:center;">
+              <div style="font-size:28px;">📍</div>
+              <div style="font-size:13px;
+                  font-weight:bold;
+                  color:#285e58;
+                  margin-top:6px;">
+                現場地図の送信
+              </div>
+            </div>
+
+            <div style="background:#f0f7f6;
+                border:1px solid #d5e5e2;
+                border-radius:10px;
+                padding:16px 6px;
+                text-align:center;">
+              <div style="font-size:28px;">📋</div>
+              <div style="font-size:13px;
+                  font-weight:bold;
+                  color:#285e58;
+                  margin-top:6px;">
+                配合報告書の依頼
+              </div>
+            </div>
+
+            <div style="background:#f0f7f6;
+                border:1px solid #d5e5e2;
+                border-radius:10px;
+                padding:16px 6px;
+                text-align:center;">
+              <div style="font-size:28px;">📊</div>
+              <div style="font-size:13px;
+                  font-weight:bold;
+                  color:#285e58;
+                  margin-top:6px;">
+                生コン価格表の確認
+              </div>
+            </div>
+
+            <div style="background:#f0f7f6;
+                border:1px solid #d5e5e2;
+                border-radius:10px;
+                padding:16px 6px;
+                text-align:center;">
+              <div style="font-size:28px;">✉️</div>
+              <div style="font-size:13px;
+                  font-weight:bold;
+                  color:#285e58;
+                  margin-top:6px;">
+                メールアドレスの確認
+              </div>
+            </div>
+
+          </div>
         </section>
 
         <section class="public-section">
