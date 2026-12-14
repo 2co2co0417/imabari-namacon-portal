@@ -67,6 +67,21 @@
         </div>
 
         <script>
+          function openEmailFromMenu() {
+            if (location.hash === "#emailPanel") {
+              const panel = document.getElementById("emailPanel");
+              if (panel) {
+                panel.hidden = false;
+                panel.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest"
+                });
+              }
+            }
+          }
+
+          window.addEventListener("DOMContentLoaded", openEmailFromMenu);
+          window.addEventListener("hashchange", openEmailFromMenu);
           async function copyEmail(email, button) {
             try {
               await navigator.clipboard.writeText(email);
