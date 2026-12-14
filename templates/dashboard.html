@@ -12,13 +12,13 @@
           {{ session.get("user", {}).get("name", "") }}
         </div>
 
-       <a href="tel:{{ order_phone|replace('-', '') }}" class="callout callout-phone" aria-label="ご注文専用電話に発信">
-         <div class="label">☎ ご注文専用電話</div>
-         <div class="phone">{{ order_phone }}</div>
-         <div class="muted" style="margin-top:8px;">タップで発信できます</div>
-         <div class="order-deadline">⚠ 当日のご注文は15:30まで<br>
-          （以降は翌日対応）</div>
-       </a>
+        <a href="tel:{{ order_phone|replace('-', '') }}" class="callout callout-phone" aria-label="ご注文専用電話に発信">
+          <div class="label">☎ ご注文専用電話</div>
+          <div class="phone">{{ order_phone }}</div>
+          <div class="muted" style="margin-top:8px;">タップで発信できます</div>
+          <div class="order-deadline">⚠ 当日のご注文は15:30まで<br>
+            （以降は翌日対応）</div>
+        </a>
 
         <div class="actions">
           <a class="btn-primary" href="{{ url_for('map_send') }}">現場地図を送る</a>
@@ -27,20 +27,70 @@
         </div>
 
         <div class="actions sub-actions">
-          <a class="btn-sub" href="{{ url_for('client_contact') }}">お問い合わせ</a>
+          <a class="btn-sub" href="#"
+            onclick="const p = document.getElementById('emailPanel'); p.hidden = !p.hidden; return false;">
+            ✉ お問い合わせメールアドレス
+          </a>
         </div>
 
-        <div class="line-box">
-    <a href="https://lin.ee/WZLISGi"
-       target="_blank"
-       class="line-add-btn">
-        今治生コン公式LINE友だち追加
-    </a>
+        <div id="emailPanel" hidden
+          style="background:#fff; padding:15px; margin-top:10px; border:1px solid #d5e5e2; border-radius:12px;">
 
-    <div class="line-caption">
-        公式LINEからも現場位置図の送信・お問い合わせができます
-    </div>
-</div>
+          <div style="font-weight:bold; margin-bottom:6px;">
+            会社用メールアドレス
+          </div>
+
+          <div style="overflow-wrap:anywhere;">
+            i-con@apricot.ocn.ne.jp
+          </div>
+
+          <button type="button" class="btn-sub" style="margin-top:8px;"
+            onclick="copyEmail('i-con@apricot.ocn.ne.jp', this)">
+            コピー
+          </button>
+
+          <hr style="margin:15px 0; border:0; border-top:1px solid #ddd;">
+
+          <div style="font-weight:bold; margin-bottom:6px;">
+            試験室用メールアドレス
+          </div>
+
+          <div style="overflow-wrap:anywhere;">
+            c481805@io.ocn.ne.jp
+          </div>
+
+          <button type="button" class="btn-sub" style="margin-top:8px;"
+            onclick="copyEmail('c481805@io.ocn.ne.jp', this)">
+            コピー
+          </button>
+
+        </div>
+
+        <script>
+          async function copyEmail(email, button) {
+            try {
+              await navigator.clipboard.writeText(email);
+              button.textContent = "✓ コピーしました";
+
+              setTimeout(function () {
+                button.textContent = "コピー";
+              }, 2000);
+
+            } catch (error) {
+              alert("メールアドレスを選択してコピーしてください。");
+            }
+          }
+        </script>
+
+        <div class="line-box">
+          <a href="https://lin.ee/WZLISGi" target="_blank" class="line-add-btn">
+            今治生コン公式LINE友だち追加
+          </a>
+
+          <div class="line-caption">
+            公式LINEからも現場位置図の送信・お問い合わせができます
+          </div>
+        </div>
       </div>
     </div>
 
