@@ -1,5 +1,5 @@
-{% extends "base_private.html" %}
-{% block title %}お知らせ｜取引先専用{% endblock %}
+{% extends "base_private.html" if session.get("user") else "base_public.html" %}
+{% block title %}お知らせ｜株式会社今治生コン{% endblock %}
 
 {% block content %}
 <div class="card">
