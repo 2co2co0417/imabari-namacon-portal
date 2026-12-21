@@ -1,0 +1,522 @@
+
+{% extends "base_public.html" %}
+{% block title %}採用情報｜株式会社今治生コン{% endblock %}
+
+{% block content %}
+
+<style>
+  .recruit-page {
+    max-width: 960px;
+    margin: 0 auto;
+    color: #285e58;
+    line-height: 1.8;
+  }
+
+  .recruit-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e5f3ef;
+    padding: 32px 24px;
+    min-height: 240px;
+  }
+
+  .recruit-hero-photo {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 35%);
+    mask-image: linear-gradient(to right, transparent, black 35%);
+  }
+
+  .recruit-hero-text {
+    position: relative;
+    width: 65%;
+  }
+
+  .recruit-hero h1 {
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.5;
+    color: #176b5c;
+    margin: 18px 0;
+  }
+
+  .recruit-section {
+    background: #fff;
+    border: 1px solid #d5e5e2;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .recruit-section h2 {
+    font-size: 21px;
+    color: #176b5c;
+    border-left: 5px solid #278d7e;
+    padding-left: 12px;
+    margin: 0 0 20px;
+  }
+
+  .recruit-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #278d7e;
+  }
+
+  .recruit-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .recruit-benefit {
+    background: #e5f3ef;
+    border-radius: 10px;
+    text-align: center;
+    padding: 16px 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .recruit-job {
+    background: #f0f7f6;
+    border: 1px solid #d5e5e2;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+
+  .recruit-job h3 {
+    color: #176b5c;
+    font-size: 18px;
+    margin: 8px 0 14px;
+  }
+
+  .recruit-tag {
+    display: inline-block;
+    background: #278d7e;
+    color: white;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  .recruit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .recruit-table th,
+  .recruit-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #d5e5e2;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .recruit-table th {
+    width: 28%;
+    color: #176b5c;
+    background: #f0f7f6;
+  }
+
+  .recruit-faq {
+    background: #f0f7f6;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+
+  .recruit-faq summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: #176b5c;
+  }
+
+  .recruit-faq p {
+    font-size: 14px;
+    margin: 12px 0 0;
+  }
+
+  .recruit-message {
+    background: #e5f3ef;
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .recruit-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .recruit-footer img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .recruit-hero {
+      padding: 20px 16px;
+    }
+
+    .recruit-hero-text {
+      width: 70%;
+    }
+
+    .recruit-section {
+      padding: 18px 14px;
+    }
+
+    .recruit-section h2 {
+      font-size: 19px;
+    }
+
+    .recruit-benefit {
+      font-size: 12px;
+    }
+
+    .recruit-job {
+      padding: 14px;
+    }
+
+    .recruit-job h3 {
+      font-size: 16px;
+    }
+
+    .recruit-table th,
+    .recruit-table td {
+      font-size: 12px;
+      padding: 12px 8px;
+    }
+  }
+</style>
+
+<div class="recruit-page">
+
+  <!-- メインビジュアル -->
+  <section class="recruit-hero">
+
+    <img class="recruit-hero-photo"
+         src="{{ url_for('static', filename='img/recruit_factory.webp') }}"
+         alt="今治生コンの工場">
+
+    <div class="recruit-hero-text">
+
+      <div class="recruit-label">RECRUIT</div>
+
+      <div style="font-size:12px;font-weight:bold;">
+        ハローワークで<br>
+        当社の求人をご覧いただいた方へ
+      </div>
+
+      <h1>
+        今治生コンで<br>
+        働くということ。
+      </h1>
+
+      <div style="font-size:14px;font-weight:bold;">
+        地域を支える仕事。<br>
+        自分の生活も大切にできる働き方。
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 働き方の特徴 -->
+  <div class="recruit-benefits">
+
+    <div class="recruit-benefit">
+      <div style="font-size:28px;">📅</div>
+      土日休み<br>
+      <small>完全週休2日制</small>
+    </div>
+
+    <div class="recruit-benefit">
+      <div style="font-size:28px;">🕒</div>
+      日勤のみ<br>
+      <small>7:50～16:50</small>
+    </div>
+
+    <div class="recruit-benefit">
+      <div style="font-size:28px;">🔰</div>
+      未経験から<br>
+      手に職がつく
+    </div>
+
+  </div>
+
+  <!-- 私たちの仕事 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">01 / OUR WORK</div>
+    <h2>私たちの仕事</h2>
+
+    <p>
+      今治生コンは、道路や橋、住宅、建物など、
+      地域のインフラに欠かせない
+      生コンクリートを製造する会社です。
+    </p>
+
+    <p>
+      私たちが製造した生コンクリートは、
+      地域のさまざまな建設現場で使用され、
+      人々の暮らしを支えています。
+    </p>
+
+    <img src="{{ url_for('static', filename='img/recruit_factory.webp') }}"
+         alt="今治生コンの製造工場"
+         loading="lazy"
+         style="width:100%;border-radius:10px;display:block;">
+
+  </section>
+
+  <!-- 募集職種 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">02 / JOBS</div>
+    <h2>現在の募集職種</h2>
+
+    <div class="recruit-job">
+
+      <span class="recruit-tag">正社員・未経験者歓迎</span>
+
+      <h3>品質管理・検査試験スタッフ</h3>
+
+      <p>
+        生コンクリートの品質を確認する
+        試験・検査のお仕事です。
+        専門的な知識と技術を身につけることができます。
+      </p>
+
+      <strong>主な仕事内容</strong>
+
+      <ul>
+        <li>工場や納入現場での試験・検査</li>
+        <li>コンクリートの強度試験</li>
+        <li>試験結果の入力・書類作成</li>
+        <li>原材料の品質確認</li>
+        <li>試験器具の点検・清掃</li>
+      </ul>
+
+      <p>
+        未経験の方でも、先輩社員と一緒に
+        基礎から少しずつ仕事を覚えていただきます。
+      </p>
+
+    </div>
+
+    <div class="recruit-job">
+
+      <span class="recruit-tag">正社員</span>
+
+      <h3>ミキサー車ドライバー兼試験スタッフ補助</h3>
+
+      <p>
+        生コンクリートを建設現場へ運搬し、
+        品質試験や検査の補助も行う仕事です。
+      </p>
+
+      <strong>主な仕事内容</strong>
+
+      <ul>
+        <li>ミキサー車による生コンクリートの運搬</li>
+        <li>車両の点検・清掃</li>
+        <li>品質試験・検査の補助</li>
+        <li>試験器具の準備・片付け</li>
+      </ul>
+
+      <p>
+        運搬業務に加えて、
+        生コンクリートに関する専門知識も
+        身につけることができます。
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- 勤務条件 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">03 / WORK STYLE</div>
+    <h2>働く環境・勤務条件</h2>
+
+    <table class="recruit-table">
+
+      <tr>
+        <th>雇用形態</th>
+        <td>正社員</td>
+      </tr>
+
+      <tr>
+        <th>勤務時間</th>
+        <td>7:50～16:50（休憩60分）</td>
+      </tr>
+
+      <tr>
+        <th>休日</th>
+        <td>完全週休2日制（土曜日・日曜日）</td>
+      </tr>
+
+      <tr>
+        <th>長期休暇</th>
+        <td>GW・お盆・年末年始</td>
+      </tr>
+
+      <tr>
+        <th>勤務地</th>
+        <td>愛媛県今治市</td>
+      </tr>
+
+      <tr>
+        <th>給与・待遇</th>
+        <td>最新のハローワーク求人票をご確認ください。</td>
+      </tr>
+
+    </table>
+
+  </section>
+
+  <!-- 会社の考え方 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">04 / OUR POLICY</div>
+    <h2>会社が大切にしていること</h2>
+
+    <div class="recruit-message">
+
+      <h3 style="color:#176b5c;margin-top:0;">
+        社員とともに成長する会社へ。
+      </h3>
+
+      <p>
+        私たちは、社員一人ひとりの自主性を尊重し、
+        自ら考え、行動できる職場づくりを
+        大切にしています。
+      </p>
+
+      <p>
+        失敗を恐れるのではなく、
+        そこから学び、次の仕事に生かす。
+        そんな積み重ねが、社員と会社の成長に
+        つながると考えています。
+      </p>
+
+      <p>
+        業務の効率化や職場環境の改善にも取り組み、
+        長く安心して働ける会社づくりを
+        目指しています。
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">05 / FAQ</div>
+    <h2>よくあるご質問</h2>
+
+    <details class="recruit-faq">
+      <summary>未経験でも大丈夫ですか？</summary>
+      <p>
+        品質管理・検査試験スタッフは未経験の方も歓迎します。
+        基礎から少しずつ仕事を覚えていただきます。
+      </p>
+    </details>
+
+    <details class="recruit-faq">
+      <summary>資格は必要ですか？</summary>
+      <p>
+        職種によって必要な資格や免許が異なります。
+        詳しくは最新のハローワーク求人票をご確認ください。
+      </p>
+    </details>
+
+    <details class="recruit-faq">
+      <summary>どのような休日がありますか？</summary>
+      <p>
+        土曜日・日曜日の完全週休2日制です。
+        GW、お盆、年末年始にも休暇があります。
+      </p>
+    </details>
+
+    <details class="recruit-faq">
+      <summary>現在の募集条件はどこで確認できますか？</summary>
+      <p>
+        給与や必要な資格、その他の詳しい募集条件は、
+        ハローワークの最新の求人票をご確認ください。
+      </p>
+    </details>
+
+  </section>
+
+  <!-- 応募案内 -->
+  <section class="recruit-section">
+
+    <div class="recruit-label">06 / ENTRY</div>
+    <h2>応募をご検討されている方へ</h2>
+
+    <div class="recruit-message">
+
+      <h3 style="color:#176b5c;margin-top:0;">
+        まずは、当社のことを知ってください。
+      </h3>
+
+      <p>
+        転職は、これからの生活に関わる
+        大切な選択です。
+      </p>
+
+      <p>
+        当社の仕事内容や働き方を知っていただき、
+        ご自身の将来を考えるきっかけに
+        なれば幸いです。
+      </p>
+
+      <a href="https://www.hellowork.mhlw.go.jp/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-primary"
+         style="display:block;text-align:center;margin-top:20px;">
+        ハローワーク求人情報を確認する
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- 会社名 -->
+  <div class="recruit-footer">
+
+    <img src="{{ url_for('static', filename='icon.png') }}"
+         alt="今生くん">
+
+    <strong>株式会社 今治生コン</strong>
+
+  </div>
+
+  <div style="text-align:center;margin:24px 0;">
+
+    <a href="/" class="btn-sub">
+      トップページへ戻る
+    </a>
+
+  </div>
+
+</div>
+
+{% endblock %}

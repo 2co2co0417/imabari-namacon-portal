@@ -244,7 +244,9 @@ def inject_common():
 @app.route("/")
 def index():
     return render_template("index.html")
-
+@app.route("/recruit")
+def recruit():
+    return render_template("recruit.html")
 @app.route("/sitemap.xml")
 def sitemap():
     pages = []
