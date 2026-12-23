@@ -36,22 +36,24 @@
             <a href="/price-view/2026"
               style="display:block; padding:16px; color:#174b45; font-weight:bold; text-decoration:none; border-bottom:1px solid #d5e5e2;">
               📄 生コンクリート価格表2026
-              
+
             </a>
 
             <a href="/price-view/2026-h"
               style="display:block; padding:16px; color:#174b45; font-weight:bold; text-decoration:none;">
               📄 生コンクリート早強価格表2026
-              
+
             </a>
 
           </div>
         </div>
 
         <div class="actions sub-actions">
-          <a class="btn-sub" href="#"
-            onclick="const p = document.getElementById('emailPanel'); p.hidden = !p.hidden; return false;">
-            ✉ お問い合わせメールアドレス
+          <a class="btn-sub" href="#" aria-expanded="false"
+            onclick="const p = document.getElementById('emailPanel'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', !p.hidden); document.getElementById('emailArrow').textContent = p.hidden ? '▼' : '▲'; return false;"
+            style="position:relative;">
+            ✉️ お問い合わせメールアドレス
+            <span id="emailArrow" style="position:absolute; right:15px; font-size:12px;">▼</span>
           </a>
         </div>
 
