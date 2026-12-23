@@ -826,7 +826,25 @@ def uploaded_file(filename):
 @login_required
 def price():
     return render_template("price.html")
+@app.route("/price-pdf/<version>")
+@login_required
+def price_pdf(version):
+    files = {
+        "2026": "price_2026.pdf",
+        "2026-h": "price_2026_h.pdf",
+    }
 
+    filename = files.get(version)
+
+    if filename is None:
+        return "価格表が見つかりません。", 404
+
+    return send_from_directory(
+        "private_pdf",
+        filename,
+        mimetype="application/pdf",
+        as_attachment=False
+    )
 @app.route("/client/contact", methods=["GET", "POST"])
 @login_required
 def client_contact():
