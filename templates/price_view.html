@@ -21,28 +21,32 @@
         }
 
         header {
-            background: #174b45;
-            padding: 12px;
+            background: #36a394;
+            padding: 10px;
             color: white;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .back-btn {
-            display: block;
-            width: 100%;
-            padding: 14px;
+            width: auto;
+            padding: 12px 16px;
             background: white;
-            color: #174b45;
-            font-size: 18px;
+            color: #258677;
+            font-size: 16px;
             font-weight: bold;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         h1 {
-            font-size: 17px;
-            margin: 12px 0 0;
+            flex: 1;
+            font-size: 16px;
+            margin: 0;
+            text-align: center;
         }
 
         iframe {
@@ -58,7 +62,7 @@
 
     <header>
         <button class="back-btn" onclick="history.back()">
-            ← 元の画面に戻る
+            ← 戻る
         </button>
         <h1>{{ title }}</h1>
     </header>
