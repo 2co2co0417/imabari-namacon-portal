@@ -4,7 +4,18 @@
 {% block content %}
 <div class="card">
   <div class="card-h">
-    <h1 class="hero-title">配合報告書を依頼</h1>
+    <div style="display:grid; grid-template-columns:64px minmax(0, 1fr) 64px; align-items:center; gap:6px;">
+      <a class="btn-ghost" href="{{ url_for('dashboard') }}"
+        style="display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px; white-space:nowrap;">
+        戻る
+      </a>
+
+      <h1 class="hero-title" style="margin:0; text-align:center;">
+        配合報告書を依頼
+      </h1>
+
+      <div></div>
+    </div>
   </div>
 
   <div class="card-b report-request-wrap">
@@ -23,25 +34,12 @@
         <label for="photo_camera" class="btn-file-action">
           📷 カメラで撮る
         </label>
-        <input
-          id="photo_camera"
-          type="file"
-          name="photo_camera"
-          accept="image/*"
-          capture="environment"
-          class="sr-only"
-        >
+        <input id="photo_camera" type="file" name="photo_camera" accept="image/*" capture="environment" class="sr-only">
 
         <label for="photo_library" class="btn-file-action btn-file-sub">
           画像を選ぶ
         </label>
-        <input
-          id="photo_library"
-          type="file"
-          name="photo_library"
-          accept="image/*"
-          class="sr-only"
-        >
+        <input id="photo_library" type="file" name="photo_library" accept="image/*" class="sr-only">
       </div>
 
       <div id="photo-filename" class="input file-name-box">
@@ -55,13 +53,7 @@
       <!-- 日付 -->
       <label class="label" for="report_date" style="margin-top:14px;">配合報告書の作成日</label>
       <div class="date-wrap">
-        <input
-          id="report_date"
-          class="input date-input-fix"
-          type="date"
-          name="report_date"
-          value="{{ today }}"
-        >
+        <input id="report_date" class="input date-input-fix" type="date" name="report_date" value="{{ today }}">
       </div>
       <div class="muted form-help">
         作成日によって、添付資料が変わります。
@@ -71,17 +63,8 @@
       <label class="label" for="copies" style="margin-top:14px;">部数</label>
       <div class="stepper" aria-label="部数の増減">
         <button type="button" class="stepper-btn" id="copies-minus" aria-label="部数を減らす">−</button>
-        <input
-          id="copies"
-          class="stepper-input"
-          type="number"
-          name="copies"
-          min="1"
-          step="1"
-          value="2"
-          inputmode="numeric"
-          readonly
-        >
+        <input id="copies" class="stepper-input" type="number" name="copies" min="1" step="1" value="2"
+          inputmode="numeric" readonly>
         <button type="button" class="stepper-btn" id="copies-plus" aria-label="部数を増やす">＋</button>
       </div>
       <div class="muted form-help">
@@ -90,12 +73,7 @@
 
       <!-- 工事名 -->
       <label class="label" for="project" style="margin-top:14px;">工事名（任意）</label>
-      <input
-        id="project"
-        class="input"
-        name="project"
-        placeholder="例：○○橋梁補修工事"
-      >
+      <input id="project" class="input" name="project" placeholder="例：○○橋梁補修工事">
       <div class="muted form-help">
         写真に写っていれば未入力でも運用可能です。
       </div>
@@ -104,34 +82,23 @@
       <label class="label" style="margin-top:18px;">配合（複数選択可）</label>
       <div class="mix-grid">
         {% for mix in mix_options %}
-          <label class="mix-chip">
-            <input type="checkbox" name="mixes" value="{{ mix }}">
-            <span>{{ mix }}</span>
-          </label>
+        <label class="mix-chip">
+          <input type="checkbox" name="mixes" value="{{ mix }}">
+          <span>{{ mix }}</span>
+        </label>
         {% endfor %}
       </div>
 
       <!-- 直接入力 -->
       <label class="label" for="custom_mix" style="margin-top:16px;">その他の配合（直接入力）</label>
-      <input
-        id="custom_mix"
-        class="input"
-        name="custom_mix"
-        placeholder="例：24-12-20N, 27-18-40BB"
-      >
+      <input id="custom_mix" class="input" name="custom_mix" placeholder="例：24-12-20N, 27-18-40BB">
       <div class="muted form-help">
         複数ある場合はカンマ「,」または読点「、」で区切ってください。
       </div>
 
       <!-- 備考 -->
       <label class="label" for="note" style="margin-top:14px;">備考（任意）</label>
-      <textarea
-        id="note"
-        class="textarea"
-        name="note"
-        rows="4"
-        placeholder="提出先、様式指定など"
-      ></textarea>
+      <textarea id="note" class="textarea" name="note" rows="4" placeholder="提出先、様式指定など"></textarea>
 
       <div class="mobile-actions">
         <button class="btn-primary btn-large" type="submit">送信する</button>
@@ -142,54 +109,54 @@
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const copiesInput = document.getElementById("copies");
-  const minusBtn = document.getElementById("copies-minus");
-  const plusBtn = document.getElementById("copies-plus");
+  document.addEventListener("DOMContentLoaded", function () {
+    const copiesInput = document.getElementById("copies");
+    const minusBtn = document.getElementById("copies-minus");
+    const plusBtn = document.getElementById("copies-plus");
 
-  minusBtn.addEventListener("click", function () {
-    let value = parseInt(copiesInput.value || "2", 10);
-    value = Math.max(1, value - 1);
-    copiesInput.value = value;
-  });
+    minusBtn.addEventListener("click", function () {
+      let value = parseInt(copiesInput.value || "2", 10);
+      value = Math.max(1, value - 1);
+      copiesInput.value = value;
+    });
 
-  plusBtn.addEventListener("click", function () {
-    let value = parseInt(copiesInput.value || "2", 10);
-    copiesInput.value = value + 1;
-  });
+    plusBtn.addEventListener("click", function () {
+      let value = parseInt(copiesInput.value || "2", 10);
+      copiesInput.value = value + 1;
+    });
 
-  const photoCamera = document.getElementById("photo_camera");
-  const photoLibrary = document.getElementById("photo_library");
-  const photoFilename = document.getElementById("photo-filename");
-  const form = document.querySelector(".mobile-form");
+    const photoCamera = document.getElementById("photo_camera");
+    const photoLibrary = document.getElementById("photo_library");
+    const photoFilename = document.getElementById("photo-filename");
+    const form = document.querySelector(".mobile-form");
 
-  function updatePhotoName(file) {
-    photoFilename.textContent = file ? file.name : "まだ選択されていません";
-  }
-
-  photoCamera.addEventListener("change", function () {
-    if (photoCamera.files && photoCamera.files.length > 0) {
-      photoLibrary.value = "";
-      updatePhotoName(photoCamera.files[0]);
+    function updatePhotoName(file) {
+      photoFilename.textContent = file ? file.name : "まだ選択されていません";
     }
-  });
 
-  photoLibrary.addEventListener("change", function () {
-    if (photoLibrary.files && photoLibrary.files.length > 0) {
-      photoCamera.value = "";
-      updatePhotoName(photoLibrary.files[0]);
-    }
-  });
+    photoCamera.addEventListener("change", function () {
+      if (photoCamera.files && photoCamera.files.length > 0) {
+        photoLibrary.value = "";
+        updatePhotoName(photoCamera.files[0]);
+      }
+    });
 
-  form.addEventListener("submit", function (e) {
-    const hasCamera = photoCamera.files && photoCamera.files.length > 0;
-    const hasLibrary = photoLibrary.files && photoLibrary.files.length > 0;
+    photoLibrary.addEventListener("change", function () {
+      if (photoLibrary.files && photoLibrary.files.length > 0) {
+        photoCamera.value = "";
+        updatePhotoName(photoLibrary.files[0]);
+      }
+    });
 
-    if (!hasCamera && !hasLibrary) {
-      e.preventDefault();
-      alert("契約書の写真を選択してください。");
-    }
+    form.addEventListener("submit", function (e) {
+      const hasCamera = photoCamera.files && photoCamera.files.length > 0;
+      const hasLibrary = photoLibrary.files && photoLibrary.files.length > 0;
+
+      if (!hasCamera && !hasLibrary) {
+        e.preventDefault();
+        alert("契約書の写真を選択してください。");
+      }
+    });
   });
-});
 </script>
 {% endblock %}
