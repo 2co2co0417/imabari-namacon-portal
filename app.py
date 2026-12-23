@@ -842,6 +842,22 @@ def price_pdf(version):
         mimetype="application/pdf",
         as_attachment=False
     )
+@app.route("/price-view/<version>")
+@login_required
+def price_view(version):
+    titles = {
+        "2026": "生コンクリート価格表2026",
+        "2026-h": "生コンクリート早強価格表2026",
+    }
+
+    if version not in titles:
+        return "価格表が見つかりません。", 404
+
+    return render_template(
+        "price_view.html",
+        version=version,
+        title=titles[version]
+    )
 @app.route("/client/contact", methods=["GET", "POST"])
 @login_required
 def client_contact():
