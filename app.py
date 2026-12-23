@@ -822,10 +822,7 @@ def mix_report():
 def uploaded_file(filename):
     return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
 
-@app.route("/price")
-@login_required
-def price():
-    return render_template("price.html")
+
 @app.route("/price-pdf/<version>")
 @login_required
 def price_pdf(version):
