@@ -60,33 +60,41 @@
         <div id="emailPanel" hidden
           style="background:#fff; padding:15px; margin-top:10px; border:1px solid #d5e5e2; border-radius:12px;">
 
-          <div style="font-weight:bold; margin-bottom:6px;">
-            会社用メールアドレス
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:bold; margin-bottom:4px;">
+                会社用メールアドレス
+              </div>
+              <div style="overflow-wrap:anywhere;">
+                i-con@apricot.ocn.ne.jp
+              </div>
+            </div>
+
+            <button type="button" class="btn-sub"
+              style="width:auto; min-width:72px; min-height:44px; padding:10px; flex-shrink:0;"
+              onclick="copyEmail('i-con@apricot.ocn.ne.jp', this)">
+              コピー
+            </button>
           </div>
 
-          <div style="overflow-wrap:anywhere;">
-            i-con@apricot.ocn.ne.jp
+          <hr style="margin:12px 0; border:0; border-top:1px solid #ddd;">
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:bold; margin-bottom:4px;">
+                試験室用メールアドレス
+              </div>
+              <div style="overflow-wrap:anywhere;">
+                c481805@io.ocn.ne.jp
+              </div>
+            </div>
+
+            <button type="button" class="btn-sub"
+              style="width:auto; min-width:72px; min-height:44px; padding:10px; flex-shrink:0;"
+              onclick="copyEmail('c481805@io.ocn.ne.jp', this)">
+              コピー
+            </button>
           </div>
-
-          <button type="button" class="btn-sub" style="margin-top:8px;"
-            onclick="copyEmail('i-con@apricot.ocn.ne.jp', this)">
-            コピー
-          </button>
-
-          <hr style="margin:15px 0; border:0; border-top:1px solid #ddd;">
-
-          <div style="font-weight:bold; margin-bottom:6px;">
-            試験室用メールアドレス
-          </div>
-
-          <div style="overflow-wrap:anywhere;">
-            c481805@io.ocn.ne.jp
-          </div>
-
-          <button type="button" class="btn-sub" style="margin-top:8px;"
-            onclick="copyEmail('c481805@io.ocn.ne.jp', this)">
-            コピー
-          </button>
 
         </div>
 
