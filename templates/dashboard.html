@@ -23,7 +23,29 @@
         <div class="actions">
           <a class="btn-primary" href="{{ url_for('map_send') }}">現場地図を送る</a>
           <a class="btn-primary" href="{{ url_for('mix_report') }}">配合報告書を依頼</a>
-          <a class="btn-primary" href="{{ url_for('price') }}">価格表を見る</a>
+          <a class="btn-primary" href="#" aria-expanded="false"
+            onclick="const p = document.getElementById('pricePanel'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', String(!p.hidden)); document.getElementById('priceArrow').textContent = p.hidden ? '▼' : '▲'; return false;"
+            style="position:relative;">
+            価格表を見る
+            <span id="priceArrow" style="position:absolute; right:15px; font-size:12px;">▼</span>
+          </a>
+
+          <div id="pricePanel" hidden
+            style="background:#fff; border:1px solid #b9d8d3; border-radius:12px; overflow:hidden;">
+
+            <a href="/price-pdf/2026" target="_blank" rel="noopener"
+              style="display:block; padding:16px; color:#174b45; font-weight:bold; text-decoration:none; border-bottom:1px solid #d5e5e2;">
+              📄 生コンクリート価格表2026
+              <span style="float:right;">↗</span>
+            </a>
+
+            <a href="/price-pdf/2026-h" target="_blank" rel="noopener"
+              style="display:block; padding:16px; color:#174b45; font-weight:bold; text-decoration:none;">
+              📄 生コンクリート早強価格表2026
+              <span style="float:right;">↗</span>
+            </a>
+
+          </div>
         </div>
 
         <div class="actions sub-actions">
