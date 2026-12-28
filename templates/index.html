@@ -211,7 +211,28 @@
             background:#fff;
             text-align:center;">
 
-            <a href="/recruit" onclick="if (typeof gtag === 'function') gtag('event', 'recruit_click');" style="display:block;
+            <a href="/recruit" onclick="
+     if (typeof gtag === 'function') {
+       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+         gtag('event', 'recruit_click');
+       } else {
+         event.preventDefault();
+         const url = this.href;
+         let moved = false;
+         const go = () => {
+           if (!moved) {
+             moved = true;
+             window.location.href = url;
+           }
+         };
+         setTimeout(go, 700);
+         gtag('event', 'recruit_click', {
+           event_callback: go,
+           event_timeout: 700
+         });
+       }
+     }
+   " style="display:block;
               position:relative;
               background:#248578;
               color:#fff;
